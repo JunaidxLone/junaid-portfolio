@@ -1,4 +1,5 @@
-import { CertificationItem, ContactLink, EducationItem, ExperienceRole, NavItem } from "@/types/portfolio";
+// Edit this file to update the website. The PDF in public/ is a separate download.
+import type { ContactLink, ExperienceRole } from "@/types/portfolio";
 
 export const personalInfo = {
   name: "Junaid Lone",
@@ -6,125 +7,112 @@ export const personalInfo = {
   location: "Manchester, UK",
   email: "junaidlone2305@gmail.com",
   linkedInUrl: "https://www.linkedin.com/in/junaid-lone/",
-  githubUrl: "https://github.com/JunaidxLone"
+  githubUrl: "https://github.com/JunaidxLone",
+  substackUrl: "https://junaidlone.substack.com/",
+  cv: "/Junaid-Lone-CV.pdf"
 };
 
-export const navItems: NavItem[] = [
-  { id: "about", label: "About Me" },
+export const navItems = [
   { id: "experience", label: "Experience" },
   { id: "education", label: "Education" },
-  { id: "certifications", label: "Certifications" },
-  { id: "skills", label: "Skills" },
-  { id: "outside-work", label: "Outside Work" },
-  { id: "contact", label: "Contact" }
-];
+  { id: "projects", label: "Projects" },
+  { id: "writing", label: "Writing" },
+  { id: "skills", label: "Skills" }
+] as const;
 
-export const aboutParagraphs: string[] = [
-  "I'm currently working as a Financial Crime Specialist at Zopa Bank, having previously worked at Kroo Bank. Through these roles, I've gained hands-on experience in transaction monitoring, fraud investigations, high-value payments and KYC/EDD reviews.",
-  "My experience includes investigating suspected money mule activity, filing Suspicious Activity Reports (SARs) and working within a specialist remediation team to tackle transaction monitoring backlogs. I'm comfortable handling complex cases, assessing risks and making informed decisions, often while working to tight deadlines.",
-  "Alongside my professional experience, I've been developing my technical skills through certifications in SQL and Python. I'm naturally curious, enjoy learning new things and am always looking for opportunities to challenge myself and build on what I already know."
-];
-
+// Newest role first. Leave out "url" for roles without a company link.
 export const experience: ExperienceRole[] = [
   {
-    company: "Zopa Bank",
+    period: "Apr 2026 – Present",
     title: "Financial Crime Specialist",
-    location: "Manchester",
-    period: "April 2026 - Present",
-    points: [
-      "Investigate **transaction monitoring** alerts, reviewing **30 financial crime cases** per day, analysing customer activity, payment behaviour, account history, and risk indicators to determine outcomes.",
-      "Handle suspected money **mule cases** in real time, applying account suspensions, completing time sensitive reviews, and documenting decisions in line with internal procedures.",
-      "Liaise with internal teams to **resolve financial crime queries**, progress reviews, and ensure consistent handling of restricted or suspended accounts.",
-      "Utilised an internal **AI powered transaction monitoring system**, alongside **Amplitude, CIFAS and open-source intelligence (OSINT)**, to support financial crime investigations, identify suspicious activity and assess financial crime risks, whilst **successfully passing probation**."
-    ]
+    company: "Zopa Bank",
+    url: "https://www.zopa.com/",
+    summary: "I review around 30 transaction monitoring cases a day, comparing payment patterns with account histories and customer profiles. I investigate suspected money mule activity and document decisions to restrict accounts.",
+    detail: "I use Tableau to analyse customer data. In a review with management, I proposed changes to our internal systems to automate routine tasks.",
+    tags: ["Tableau", "Amplitude", "CIFAS", "OSINT"]
   },
   {
-    company: "Kroo Bank",
+    period: "Sep 2025 – Apr 2026",
     title: "Junior Financial Crime Analyst",
-    location: "Manchester",
-    period: "October 2024 - April 2026",
-    points: [
-      "**Promoted from Graduate Analyst to Junior Analyst** after passing probation and demonstrating strong judgement with **90%+ QA scores** across case reviews and escalations.",
-      "Selected for a **specialist remediation team** tackling a **transaction monitoring backlog**, focusing on the more complex cases.",
-      "Reviewed **transaction monitoring alerts and live High Value Payments** with tight SLAs, writing detailed rationales and escalations.",
-      "Conducted **KYC/EDD reviews and holistic personal monitoring cases**, investigating account activity that didn’t align with the customer’s profile.",
-      "Used **LexisNexis (ThreatMetrix), CIFAS, Moody’s Analytics RDC** and internal case systems to assess risk, PEP/Watchlist matches, and red flags.",
-      "**Provided training for new starters**, offered second opinions to colleagues and covered casework during team absences to ensure consistent coverage."
-    ]
+    company: "Kroo Bank",
+    url: "https://www.kroo.com/",
+    summary: "Kroo promoted me within a year and selected me for a specialist team investigating a backlog of complex transaction monitoring cases. I reviewed high-value payments in real time and advised colleagues on difficult escalations.",
+    tags: ["Transaction monitoring", "Payments", "Remediation"]
   },
   {
+    period: "Oct 2024 – Sep 2025",
+    title: "Graduate Financial Crime Analyst",
+    company: "Kroo Bank",
+    url: "https://www.kroo.com/",
+    summary: "I investigated identity risks and watchlist matches during customer due diligence reviews. My case reviews and escalations consistently scored above 90% in quality assurance checks.",
+    tags: ["KYC", "EDD", "ThreatMetrix", "Moody’s Analytics RDC"]
+  },
+  {
+    period: "Jul 2021 – Aug 2021",
+    title: "Forensic Accounting Intern",
     company: "Abram & Co. Accountants",
-    title: "Bookkeeper",
-    location: "Manchester",
-    period: "July 2021 - August 2021",
-    points: [
-      "Supported **bookkeeping and tax admin by reconciling** client records and preparing detailed figures for reporting.",
-      "Used **Xero and QuickBooks** to streamline routine bookkeeping tasks and reduce manual errors."
-    ]
+    summary: "I traced the movement of funds in criminal cases by reconciling bank statements with financial records. I prepared figures and schedules for the forensic accounting team’s case reports.",
+    tags: ["Financial analysis", "Reconciliation"]
   }
 ];
 
-export const education: EducationItem = {
+export const education = {
   institution: "The University of Manchester",
-  degree: "BSc Accounting (Hons)",
-  period: "September 2021 - June 2024"
+  degree: "BSc (Hons) Accounting",
+  period: "Sep 2021 – Jun 2024",
+  url: "https://www.manchester.ac.uk/",
+  modules: [
+    "Business Decision Analytics",
+    "Quantitative Methods for Accounting and Finance",
+    "Financial Statement Analysis"
+  ]
 };
 
-export const certifications: CertificationItem[] = [
+// Use the public article URL from your Substack publication.
+export const writing = [
   {
-    name: "Python Certificate",
-    issuer: "W3Schools",
-    verifyUrl: "https://verify.w3schools.com/1QZPLS448P",
-    linkedInUrl: personalInfo.linkedInUrl
+    date: "27 Oct 2026",
+    title: "How to perform Principal Component Analysis (PCA) using PLINK",
+    url: "https://junaidlone.substack.com/p/how-to-perform-principal-component"
   },
   {
-    name: "SQL Certificate",
-    issuer: "W3Schools",
-    verifyUrl: "https://verify.w3schools.com/1R7AV4QZIA",
-    linkedInUrl: personalInfo.linkedInUrl
+    date: "10 May 2026",
+    title: "Phasing Human Genomes With Shapeit4 and Admixture Simulator",
+    url: "https://junaidlone.substack.com/p/phasing-human-genomes-with-shapeit4"
   }
 ];
 
-export const skills: string[] = [
-  "Transaction Monitoring",
-  "KYC/EDD",
-  "PEP & Watchlist Screening",
-  "Live High Value Payments",
-  "Case Investigations & Escalations",
-  "SARs",
-  "LexisNexis (ThreatMetrix)",
-  "CIFAS",
-  "Moody’s Analytics RDC",
-  "Amplitude",
-  "SQL",
-  "Python"
+export const projects = [
+  {
+    title: "Data integration and quality checks",
+    summary: "I built a Python tool to merge files from four consumer DNA providers into one reference dataset. It flags conflicting records, reports missing data by sample and lets users preview each batch before changing any files.",
+    tags: ["Python", "NumPy", "PLINK"],
+    image: "/integration.svg",
+    url: "https://github.com/JunaidxLone/consumer-dna-to-plink"
+  },
+  {
+    title: "Principal component analysis",
+    summary: "I used PLINK to analyse variation in genetic data and plotted the results in Python. I published a step-by-step guide so others could reproduce the analysis.",
+    tags: ["Python", "PLINK"],
+    image: "/pca.svg",
+    url: "https://junaidlone.substack.com/p/how-to-perform-principal-component"
+  }
 ];
 
-export const hobbyWriting = {
-  title: "Archaeogenetics",
-  description:
-    "Outside work, I explore archaeogenetics as a hobby, using PLINK for PCA, SHAPEIT4 and an admixture simulator. I share short write-ups and notes on what I'm learning on Substack.",
-  href: "https://substack.com/@junaidlone/notes",
-  linkLabel: "Read my notes on Substack"
-};
+export const skills = [
+  { label: "Data tools", text: "SQL, Python and Tableau" },
+  { label: "Financial crime", text: "Anti-money laundering investigations, PEP screening and suspicious activity reports" },
+  { label: "Interests", text: "Archaeogenetics and writing practical guides to genetic data analysis" }
+];
 
-export const contactCopy =
-  "I am always open to speaking with professional contacts in financial crime, risk, and compliance. If you would like to connect, I would be glad to hear from you.";
+export const certifications = [
+  { name: "SQL Developer", issuer: "W3Schools", url: "https://verify.w3schools.com/1R7AV4QZIA" },
+  { name: "Python Developer", issuer: "W3Schools", url: "https://verify.w3schools.com/1QZPLS448P" }
+];
 
 export const contactLinks: ContactLink[] = [
-  {
-    icon: "email",
-    label: "Email",
-    href: `mailto:${personalInfo.email}`
-  },
-  {
-    icon: "linkedin",
-    label: "LinkedIn",
-    href: personalInfo.linkedInUrl
-  },
-  {
-    icon: "github",
-    label: "GitHub",
-    href: personalInfo.githubUrl
-  }
+  { icon: "github", label: "GitHub", href: personalInfo.githubUrl },
+  { icon: "linkedin", label: "LinkedIn", href: personalInfo.linkedInUrl },
+  { icon: "substack", label: "Substack", href: personalInfo.substackUrl },
+  { icon: "email", label: "Email Junaid", href: "mailto:" + personalInfo.email }
 ];

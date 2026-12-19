@@ -1,19 +1,10 @@
+import { personalInfo } from "@/data/portfolio";
+
 export default function Footer() {
   return (
-    <footer className="border-t border-line/70 pb-3 pt-7 text-sm text-muted">
-      <p>Portfolio of Junaid Lone.</p>
-      <p className="mt-2 text-xs text-muted/90">
-        Design inspired by{" "}
-        <a
-          href="https://brittanychiang.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="focus-ring rounded-sm underline decoration-line underline-offset-4 hover:text-accent"
-        >
-          Brittany Chiang
-        </a>
-        .
-      </p>
+    <footer>
+      <a href={"mailto:" + personalInfo.email}>{personalInfo.email}</a>
+      <span>Design inspired by <a href="https://brittanychiang.com/" rel="noreferrer" target="_blank">Brittany Chiang</a>.</span>
     </footer>
   );
 }

@@ -1,63 +1,31 @@
-import type { Metadata } from "next";
-import { IBM_Plex_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+import { personalInfo } from "@/data/portfolio";
 import "./globals.css";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-sans",
-  subsets: ["latin"],
+const geist = localFont({
+  src: "./geist-latin.woff2",
+  weight: "100 900",
   display: "swap"
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap"
-});
+const title = personalInfo.name + " — " + personalInfo.headline;
+const description = "Junaid Lone’s work in financial crime and banking in Manchester, with projects and writing on data quality, Python and archaeogenetics.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://junaid-lone-portfolio.vercel.app"),
-  title: "Junaid Lone - Financial Crime Specialist",
-  description:
-    "Junaid Lone is a Financial Crime Specialist in Manchester with experience in transaction monitoring, investigations, KYC/EDD, and risk analysis.",
-  keywords: [
-    "Junaid Lone",
-    "Financial Crime Specialist",
-    "Financial Crime",
-    "Transaction Monitoring",
-    "KYC",
-    "EDD",
-    "Risk Analysis",
-    "Manchester"
-  ],
-  openGraph: {
-    title: "Junaid Lone - Financial Crime Specialist",
-    description:
-      "Financial crime professional in Manchester focused on transaction monitoring, investigations, KYC/EDD, and practical risk decisioning.",
-    type: "website",
-    locale: "en_GB",
-    siteName: "Junaid Lone Portfolio"
-  },
-  robots: {
-    index: true,
-    follow: true
-  }
+  metadataBase: new URL("https://www.junaidlone.co.uk"),
+  title, description,
+  alternates: { canonical: "/" },
+  openGraph: { title, description, url: "/", type: "website", locale: "en_GB" }
 };
 
-export default function RootLayout({
-  children
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#0e172b" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={`${plusJakartaSans.variable} ${ibmPlexMono.variable} antialiased`}>
-        <a
-          href="#content"
-          className="focus-ring sr-only absolute left-4 top-4 z-[100] rounded-md bg-surface px-4 py-2 text-sm text-text focus:not-sr-only"
-        >
-          Skip to content
-        </a>
+    <html lang="en-GB">
+      <body className={geist.className}>
+        <a href="#content" className="skip">Skip to experience</a>
         {children}
       </body>
     </html>

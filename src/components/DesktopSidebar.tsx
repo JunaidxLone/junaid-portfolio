@@ -1,63 +1,35 @@
-"use client";
+import SectionNav from "./MobileNav";
+import SocialLink from "./SocialLink";
+import { contactLinks, personalInfo } from "@/data/portfolio";
 
-import SocialLink from "@/components/SocialLink";
-import { contactLinks, navItems, personalInfo } from "@/data/portfolio";
-import { SectionId } from "@/types/portfolio";
-
-interface DesktopSidebarProps {
-  activeSection: SectionId;
-  onNavigate: (sectionId: SectionId) => void;
-}
-
-export default function DesktopSidebar({ activeSection, onNavigate }: DesktopSidebarProps) {
+export default function DesktopSidebar() {
   return (
-    <aside className="hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[38%] lg:flex-col lg:justify-between lg:py-24">
-      <div className="space-y-9">
-        <div className="space-y-3">
-          <h1 className="text-[2.35rem] font-semibold tracking-tight text-text">{personalInfo.name}</h1>
-          <p className="text-[1.06rem] text-text/95">{personalInfo.headline}</p>
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">{personalInfo.location}</p>
-        </div>
-
-        <nav aria-label="Section navigation">
-          <ul className="space-y-2">
-            {navItems.map((item, index) => {
-              const isActive = activeSection === item.id;
-              return (
-                <li key={item.id}>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate(item.id)}
-                    aria-current={isActive ? "page" : undefined}
-                    className={`focus-ring group flex w-full items-center gap-3 rounded-sm border-l px-3 py-2.5 text-left transition-colors ${
-                      isActive
-                        ? "border-accent bg-surface/45 text-text"
-                        : "border-line/70 text-muted hover:border-accent/65 hover:bg-surface/35 hover:text-text"
-                    }`}
-                  >
-                    <span className={`font-mono text-[0.64rem] uppercase tracking-[0.16em] ${isActive ? "text-accent" : ""}`}>
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span className="font-mono text-xs uppercase tracking-[0.2em]">
-                      {item.label}
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
+    <header className="profile">
+      <div className="identity">
+        <h1><a href="#top">{personalInfo.name}</a></h1>
+        <p className="role">{personalInfo.headline}</p>
+        <p className="location">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7">
+            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/>
+          </svg>
+          {personalInfo.location}
+        </p>
+      </div>
+      <SectionNav />
+      <div className="profile-end" id="contact">
+        <div className="skyline" aria-hidden="true" />
+        <div className="profile-links">
+          <ul className="socials" aria-label="Contact and profiles">
+            {contactLinks.map(link => <li key={link.icon}><SocialLink link={link} /></li>)}
           </ul>
-        </nav>
+          <a className="download" href={personalInfo.cv} download="Junaid-Lone-CV.pdf">
+            Download CV
+            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+            </svg>
+          </a>
+        </div>
       </div>
-
-      <div className="flex flex-wrap gap-2">
-        {contactLinks.map((link) => (
-          <SocialLink
-            key={link.label}
-            link={link}
-            className="border-transparent px-2 py-1 text-muted hover:border-line/80 hover:bg-surface-soft/60 hover:text-accent"
-          />
-        ))}
-      </div>
-    </aside>
+    </header>
   );
 }
